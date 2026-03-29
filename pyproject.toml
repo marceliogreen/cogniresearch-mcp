@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cogniresearch"
+version = "0.1.0"
+description = "MCP server for academic research with RAG and Semantic Scholar"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "mcp>=0.9.0",
+    "pydantic>=2.5.0",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=2.2.0",
+    "httpx>=0.25.0",
+    "pyyaml>=6.0",
+    "pypdf>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["cogniresearch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
